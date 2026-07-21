@@ -1,0 +1,32 @@
+import streamlit as st
+
+st.title("آلة حاسبة بايثون")
+st.write("مشروع الآلة الحاسبة التفاعلية")
+
+num1 = st.number_input("أدخل الرقم الأول:", value=0.0)
+num2 = st.number_input("أدخل الرقم الثاني:", value=0.0)
+
+operation = st.selectbox(
+    "اختر العملية الحسابية:",
+    ("+ (جمع)", "- (طرح)", "* (ضرب)", "/ (قسمة)", "% (باقي القسمة)", "** (الأس)")
+)
+
+if st.button("احسب النتيجة"):
+    if operation == "+ (جمع)":
+        st.success(f"النتيجة: {num1 + num2}")
+    elif operation == "- (طرح)":
+        st.success(f"النتيجة: {num1 - num2}")
+    elif operation == "* (ضرب)":
+        st.success(f"النتيجة: {num1 * num2}")
+    elif operation == "/ (قسمة)":
+        if num2 == 0:
+            st.error("خطأ: لا يمكن القسمة على صفر!")
+        else:
+            st.success(f"النتيجة: {num1 / num2}")
+    elif operation == "% (باقي القسمة)":
+        if num2 == 0:
+            st.error("خطأ: لا يمكن القسمة على صفر!")
+        else:
+            st.success(f"النتيجة: {num1 % num2}")
+    elif operation == "** (الأس)":
+        st.success(f"النتيجة: {num1 ** num2}")
